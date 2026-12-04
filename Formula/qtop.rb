@@ -15,24 +15,36 @@ class Qtop < Formula
     libexec.install Dir["*"]
     chmod 0755, libexec/"dist/index.js"
     bin.install_symlink libexec/"dist/index.js" => "qtop"
+    bin.install_symlink libexec/"dist/index.js" => "atop"
   end
 
   test do
     # qtop is a full-screen TUI (no --version flag in 0.2.0); launch it in a
     # pseudo-terminal and check for its startup line, then stop it.
     require "pty"
+    require "io/console"
+    require "timeout"
     output = +""
     PTY.spawn(bin/"qtop") do |r, _w, pid|
+      # a fresh PTY has a 0x0 window; qtop refuses terminals under 80x24
+      r.winsize = [30, 100]
       begin
-        r.each_line do |line|
-          output << line
-          break if output.include?("collecting stats")
+        Timeout.timeout(30) do
+          loop do
+            output << r.readpartial(4096)
+            break if output.include?("collecting stats")
+          end
         end
-      rescue Errno::EIO
-        # child exited before we finished reading
+      rescue Errno::EIO, EOFError, Timeout::Error
+        # child exited or stopped producing output; assert on what we got
+      ensure
+        begin
+          Process.kill("TERM", pid)
+          Process.wait(pid)
+        rescue Errno::ESRCH, Errno::ECHILD
+          # already gone
+        end
       end
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
     assert_match "collecting stats", output
   end
