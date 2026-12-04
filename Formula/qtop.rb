@@ -18,6 +18,22 @@ class Qtop < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/qtop --version")
+    # qtop is a full-screen TUI (no --version flag in 0.2.0); launch it in a
+    # pseudo-terminal and check for its startup line, then stop it.
+    require "pty"
+    output = +""
+    PTY.spawn(bin/"qtop") do |r, _w, pid|
+      begin
+        r.each_line do |line|
+          output << line
+          break if output.include?("collecting stats")
+        end
+      rescue Errno::EIO
+        # child exited before we finished reading
+      end
+      Process.kill("TERM", pid)
+      Process.wait(pid)
+    end
+    assert_match "collecting stats", output
   end
 end
