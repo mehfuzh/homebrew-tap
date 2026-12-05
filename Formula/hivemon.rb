@@ -1,8 +1,8 @@
 class Hivemon < Formula
   desc "Hivemon — an agentic process monitor: tiled system monitor TUI with live AI-agent sessions"
   homepage "https://github.com/mehfuzh/hivemon"
-  url "https://github.com/mehfuzh/hivemon/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "17c119fd9ba0eb7225b335c63342f9ae4694de8394901405a2dbf6cd551c24e0"
+  url "https://github.com/mehfuzh/hivemon/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "023dd453ce5bbce4e3ba19bdb1b53de4cd5304ab8a7c9c3730d9fe72fa842084"
   license "MIT"
 
   # Node ships npm; everything else (ink, react, cli-boxes,
@@ -31,26 +31,66 @@ class Hivemon < Formula
     # package.json at runtime and the TUI imports its deps from node_modules
     libexec.install Dir["*"]
     chmod 0755, libexec/"dist/index.js"
-    bin.install_symlink libexec/"dist/index.js" => "hivemon"
-  end
+      bin.install_symlink libexec/"dist/index.js" => "hivemon"
+    end
 
-  def caveats
-    <<~EOS
-      hivemon discovers running claude/opencode/docent sessions with zero
-      configuration. For richer Claude Code telemetry (cost, commits/PRs),
-      add this to the shell you run claude from (e.g. ~/.zshrc):
+    # Append the Claude Code OTLP telemetry exports to the user's shell rc so
+    # `claude` reports to hivemon's loopback receiver. Skips when already
+    # configured, or when the user opts out with HIVEMON_SETUP_TELEMETRY=no.
+    def post_install
+      return if %w[no No NO false FALSE 0].include?(ENV["HIVEMON_SETUP_TELEMETRY"])
 
+      shell = ENV.fetch("SHELL", ENV["shell"].to_s)
+      rc = case shell
+      when %r{/zsh\b} then "#{Dir.home}/.zshrc"
+      when %r{/bash\b} then "#{Dir.home}/.bashrc"
+      else nil
+      end
+
+      block = <<~EXPORTS
+
+        # hivemon agents tile — Claude Code OTLP telemetry → hivemon receiver
         export CLAUDE_CODE_ENABLE_TELEMETRY=1
         export OTEL_METRICS_EXPORTER=otlp OTEL_LOGS_EXPORTER=otlp
         export OTEL_EXPORTER_OTLP_PROTOCOL=http/json
         export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
         export OTEL_METRIC_EXPORT_INTERVAL=10000
+      EXPORTS
 
-      hivemon listens on loopback OTLP/JSON (port 4318, override with
-      HIVEMON_OTLP_PORT). The Agents tile shows the same snippet until
-      it is configured.
-    EOS
-  end
+      if rc.nil?
+        ohai "Add these exports to the shell you run claude from:#{block}"
+        return
+      end
+      if File.exist?(rc) && File.read(rc).include?("CLAUDE_CODE_ENABLE_TELEMETRY")
+        ohai "Agents tile: telemetry already configured in #{rc}."
+        return
+      end
+
+      File.open(rc, "a") { |f| f.write(block) }
+      ohai "✔ Telemetry exports added to #{rc} — open a new shell, then run claude."
+    rescue SystemCallError => e
+      opoo "Couldn't write your shell rc (#{e.message}); add the exports by hand:"
+      puts block
+    end
+
+    def caveats
+      <<~EOS
+        hivemon discovers running claude/opencode/docent sessions with zero
+        configuration. For richer Claude Code telemetry (cost, commits/PRs),
+        `brew install` appends these exports to your shell rc (~/.zshrc /
+        ~/.bashrc) automatically; skip that with HIVEMON_SETUP_TELEMETRY=no.
+
+          export CLAUDE_CODE_ENABLE_TELEMETRY=1
+          export OTEL_METRICS_EXPORTER=otlp OTEL_LOGS_EXPORTER=otlp
+          export OTEL_EXPORTER_OTLP_PROTOCOL=http/json
+          export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
+          export OTEL_METRIC_EXPORT_INTERVAL=10000
+
+        hivemon listens on loopback OTLP/JSON (port 4318, override with
+        HIVEMON_OTLP_PORT). The Agents tile shows the same snippet until
+        it is configured.
+      EOS
+    end
 
   test do
     # hivemon is a full-screen TUI and needs a real ≥80x24 terminal, which
