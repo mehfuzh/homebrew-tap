@@ -1,8 +1,8 @@
 class Hivemon < Formula
   desc "Agentic process monitor: tiled system monitor TUI with live AI-agent sessions"
   homepage "https://hivemon.dev"
-  url "https://github.com/mehfuzh/hivemon/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "df96a6beb32d415d3167e3b37e9cc29774c17451ecb37b3eb86cd18cdf5f03d3"
+  url "https://github.com/mehfuzh/hivemon/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "5d154053b1369e51af1f78fe17fafbf77fd8504ff7c7139a8462d5e26cab920e"
   license "Apache-2.0"
 
   # Node ships npm; everything else (ink, react, cli-boxes,
@@ -50,6 +50,7 @@ class Hivemon < Formula
       are already there); open a new shell afterwards:
 
         export CLAUDE_CODE_ENABLE_TELEMETRY=1
+        export DOCENT_ENABLE_TELEMETRY=1
         export OTEL_METRICS_EXPORTER=otlp OTEL_LOGS_EXPORTER=otlp
         export OTEL_EXPORTER_OTLP_PROTOCOL=http/json
         export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
