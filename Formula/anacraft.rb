@@ -1,28 +1,28 @@
 class Anacraft < Formula
   desc "Google Analytics for marketers: Claude audits your site and watches what moves"
   homepage "https://anacraft.dev"
-  version "0.51.4"
+  version "0.51.5"
   license "BUSL-1.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.4/anacraft-v0.51.4-aarch64-apple-darwin.tar.gz"
-      sha256 "24abd9ae561edb4befffb1dd3a7a3df3b36fbf782889d4bace514cbaca4fb1cf"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.5/anacraft-v0.51.5-aarch64-apple-darwin.tar.gz"
+      sha256 "bc6efbec64c758358a8aeba3b9631cdd1bb1ae2760e3aa85e33178017e8d2546"
     end
     on_intel do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.4/anacraft-v0.51.4-x86_64-apple-darwin.tar.gz"
-      sha256 "755105b210defbfb4555c9e84eb0c709e8446e89c85fb6abba1faa38d5f0a419"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.5/anacraft-v0.51.5-x86_64-apple-darwin.tar.gz"
+      sha256 "2941d1f5135463c6b165a750263356fddf994e1c38a27628f7f1069ca2fa2949"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.4/anacraft-v0.51.4-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "501449eee221af5cd6f2ddc2817ebc17390166d328a84af498884a27ecc8ac92"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.5/anacraft-v0.51.5-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "fa8327cf3975c280375e346ef51ec0f0dbc8b91482f3482a8cf582bd2352b956"
     end
     on_intel do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.4/anacraft-v0.51.4-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "771ac81b7b203f2704ea3c4529f62d23317fc0125adf46e62640be0a0c6d3f92"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.5/anacraft-v0.51.5-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "6210f2e2acc79161eb9ec2ca194ce0025e92d3a3805f7ae1407fbcdf354d49d4"
     end
   end
 
