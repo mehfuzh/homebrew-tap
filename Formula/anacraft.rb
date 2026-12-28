@@ -1,28 +1,28 @@
 class Anacraft < Formula
   desc "Create, switch and monitor Google Analytics sites in one terminal window"
   homepage "https://anacraft.dev"
-  version "0.52.0"
+  version "0.53.0"
   license "BUSL-1.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-aarch64-apple-darwin.tar.gz"
-      sha256 "b50566102ff434ecddb933b8380612799f53ce8a296bdcd3ac412698a42c287c"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.53.0/anacraft-v0.53.0-aarch64-apple-darwin.tar.gz"
+      sha256 "7f335b4d07ce9e4177f87efc0007d52dcddb318bb6f0ccaebbafe3a8a6d3fdbc"
     end
     on_intel do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-x86_64-apple-darwin.tar.gz"
-      sha256 "1ea2eb7b857397cacd9155eee9d5ddb3bf3a3caac08148f26ea0aec8f83d1479"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.53.0/anacraft-v0.53.0-x86_64-apple-darwin.tar.gz"
+      sha256 "ef575b30573d4ab2e345be51f1acafffe586a3125671246eb6c800c0551f7903"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a26c50fdafddc92be935770ae8a877f5bbb544b5fff43f10106efc12c5078783"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.53.0/anacraft-v0.53.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "be93e59d3cee2ba45714fafd1d26938d42498e6dbf8f74ccc2dc2b4c5f1fdb38"
     end
     on_intel do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a54034680d09ff9c48a02407d0c5c6824b65e793554bb4be96ba64b83c41c698"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.53.0/anacraft-v0.53.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "c7a7d8ac7fe46e1ef11670c30fe3eb7d9567d4ef5eb6c0310d7d49a71673c5e0"
     end
   end
 
