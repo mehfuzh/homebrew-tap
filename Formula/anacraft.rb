@@ -1,28 +1,28 @@
 class Anacraft < Formula
-  desc "Google Analytics for marketers: Claude audits your site and watches what moves"
+  desc "Create, switch and monitor Google Analytics sites in one terminal window"
   homepage "https://anacraft.dev"
-  version "0.51.6"
+  version "0.52.0"
   license "BUSL-1.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.6/anacraft-v0.51.6-aarch64-apple-darwin.tar.gz"
-      sha256 "f83ae7de62edfce32b1b0646497403605704657243ef9153532476f1ad0eb2b6"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-aarch64-apple-darwin.tar.gz"
+      sha256 "b50566102ff434ecddb933b8380612799f53ce8a296bdcd3ac412698a42c287c"
     end
     on_intel do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.6/anacraft-v0.51.6-x86_64-apple-darwin.tar.gz"
-      sha256 "01ded375686ea71a90a78dec5e805212d51b8c53f6522bd5392a9fa1b8177004"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-x86_64-apple-darwin.tar.gz"
+      sha256 "1ea2eb7b857397cacd9155eee9d5ddb3bf3a3caac08148f26ea0aec8f83d1479"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.6/anacraft-v0.51.6-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "8bf1d5143b198b6d28116e30a19671e3d748660c45aa1b2dda5f95a22d5bc6fd"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a26c50fdafddc92be935770ae8a877f5bbb544b5fff43f10106efc12c5078783"
     end
     on_intel do
-      url "https://github.com/mehfuzh/anacraft/releases/download/v0.51.6/anacraft-v0.51.6-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "b1bd1474349a05bff7deeba37a146d6f9125d9db88dc6f4449376fc207960c9d"
+      url "https://github.com/mehfuzh/anacraft/releases/download/v0.52.0/anacraft-v0.52.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "a54034680d09ff9c48a02407d0c5c6824b65e793554bb4be96ba64b83c41c698"
     end
   end
 
@@ -33,9 +33,8 @@ class Anacraft < Formula
 
   def caveats
     <<~EOS
-      Run `craft` to sign in with Google, pick or set up your site, and see
-      Claude's audit of what is missing and what to do, beside what moved.
-      `craft dash` is the live dashboard; `craft --help` lists the rest.
+      Run `craft` to open the dashboard. Press s to sign in and pick a site,
+      n to create one. `craft --help` lists the rest.
     EOS
   end
 
